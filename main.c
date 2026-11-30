@@ -161,7 +161,7 @@ int16_t readAccelerometer(){
     I2C_readData(I2C1, COMPASS_ADDR, 0x10, buffer, 2);
     printf("Lower byte: %d\n", buffer[1]);
     printf("High byte: %d\n", buffer[0]);
-    int16_t data = (buffer[0] << 4) + buffer[1];
+    int16_t data = (buffer[0] << 8) + buffer[1];
 
     return data;
 }
