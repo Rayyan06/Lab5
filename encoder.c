@@ -51,4 +51,3 @@ void updateEncoder(Encoder* encoder, uint16_t ccr_val) {
         encoder->counts_sum = 0;
     }
 }
-

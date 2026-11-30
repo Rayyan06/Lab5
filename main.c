@@ -93,7 +93,7 @@ int main() {      /// Main Function ///
     
     while(1) {  
         int8_t compass_pitch = readCompassPitch();
-        // printf("Compass: %d\r\n",compass_pitch /*, readRanger() */);
+        printf("Compass: %d\r\n",compass_pitch /*, readRanger() */);
         
         delay_cycles(3.2e6); // Wait 1/10 of a second
 
@@ -105,7 +105,7 @@ int main() {      /// Main Function ///
             
             float desired_speed = compass_pitch;
 
-            // printf("Desired %.2f\r\n", desired_speed);
+            printf("Desired %.2f\r\n", desired_speed);
 
             float delta_v = 0;
 

@@ -2,3 +2,10 @@ Debug/
 inc/
 src/
 targetConfigs/
+
+.settings/
+.project
+.cproject
+.clangd
+.ccsproject
+
