@@ -96,14 +96,14 @@ int main() {      /// Main Function ///
     while(1) {  
      
         if(flag_100ms){
+                        
+            flag_100ms = 0;
+            
             int8_t compass_pitch = readCompassPitch();
             printf("Compass: %d\r\n",compass_pitch /*, readRanger() */);
             int16_t accelerometer_data = readAccelerometer();
             printf("Accelerometer: %d\n", accelerometer_data);
 
-            delay_cycles(3.2e6); // Wait 1/10 of a second
-            
-            flag_100ms = 0;
 
             // CONVERT THE SPEED POTENTIOMETER MEASUREMENT TO A DESIRED DUTY CYCLE
             
