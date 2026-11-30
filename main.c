@@ -79,17 +79,16 @@ bool flag_100ms = 0;
 I2C_ControllerConfig I2C_cc;
 
 int main() {      /// Main Function ///
-    printf("Entering main\r\n");
     
     // Add local variables here as needed.
 
     // We will always call the sysInit function first to set 
     // up the microcontroller for how we are going to use it.
     // Do not use printf() above this line
+    sysInit();
     GPIOInit();
     I2CInit();
     timerInit();
-    sysInit();
 
     // Place initialization code (or run-once) code here
     
@@ -156,11 +155,13 @@ int8_t readCompassPitch() {
 }
 
 int16_t readAccelerometer(){
-    int16_t buffer[1];
+    uint8_t buffer[2];
 
     //read Y-axis accelerometer data from registers 0x0E and 0x0F
-    I2C_readData(I2C1, COMPASS_ADDR, 0x0E, buffer, 0x0F);
-    int16_t data = buffer[0];
+    I2C_readData(I2C1, COMPASS_ADDR, 0x10, buffer, 2);
+    printf("Lower byte: %d\n", buffer[1]);
+    printf("High byte: %d\n", buffer[0]);
+    int16_t data = (buffer[0] << 4) + buffer[1];
 
     return data;
 }
