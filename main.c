@@ -95,17 +95,11 @@ int main() {      /// Main Function ///
     // Place initialization code (or run-once) code here
     
     while(1) {  
-        int8_t compass_pitch = readCompassPitch();
-        // printf("Compass: %d\r\n",compass_pitch /*, readRanger() */);
-        int16_t accelerometer_data = readAccelerometer();
-        printf("Accelerometer: %d\n", accelerometer_data);
-        if(accelerometer_data > 2500)
-        delay_cycles(3.2e6); // Wait 1/10 of a second
-        /*
+
         if(flag_100ms){
                         
             flag_100ms = 0;
-            
+
             int8_t compass_pitch = readCompassPitch();
             printf("Compass: %d\r\n",compass_pitch /*, readRanger() */);
             int16_t accelerometer_data = readAccelerometer();
