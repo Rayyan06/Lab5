@@ -99,7 +99,16 @@ int main() {      /// Main Function ///
         // printf("Compass: %d\r\n",compass_pitch /*, readRanger() */);
         int16_t accelerometer_data = readAccelerometer();
         printf("Accelerometer: %d\n", accelerometer_data);
-        if(accelerometer_data > 2500)
+        if(accelerometer_data > 2500){
+            start_flag = 1;
+            //light green
+        } else if(accelerometer_data < -1200){
+            start_flag = 0;
+            //light red
+        }
+        delay_cycles(32e6);//delay one second
+
+
         delay_cycles(3.2e6); // Wait 1/10 of a second
         /*
         if(flag_100ms){
