@@ -51,6 +51,8 @@ void I2CInit();
 int8_t readCompassPitch();
 uint16_t readRanger();
 
+int16_t readAccelerometer();
+
 
 void timerInit();
 void initMotorTimer();
@@ -93,10 +95,12 @@ int main() {      /// Main Function ///
     
     while(1) {  
         int8_t compass_pitch = readCompassPitch();
-        printf("Compass: %d\r\n",compass_pitch /*, readRanger() */);
-        
-        delay_cycles(3.2e6); // Wait 1/10 of a second
+        // printf("Compass: %d\r\n",compass_pitch /*, readRanger() */);
+        int16_t accelerometer_data = readAccelerometer();
+        printf("Accelerometer: %d\n", accelerometer_data);
 
+        delay_cycles(3.2e6); // Wait 1/10 of a second
+        /*
         if(flag_100ms){
             
             flag_100ms = 0;
@@ -105,7 +109,7 @@ int main() {      /// Main Function ///
             
             float desired_speed = compass_pitch;
 
-            printf("Desired %.2f\r\n", desired_speed);
+            // printf("Desired %.2f\r\n", desired_speed);
 
             float delta_v = 0;
 
@@ -115,6 +119,7 @@ int main() {      /// Main Function ///
             commandMotorWithControl(&leftMotor);
             commandMotorWithControl(&rightMotor);
         }
+        */
     }   
 
 }      
@@ -146,6 +151,16 @@ int8_t readCompassPitch() {
     I2C_readData(I2C1, COMPASS_ADDR, PITCH_ANGLE_REGISTER, arry, 1);
     
     int8_t data = arry[0];
+
+    return data;
+}
+
+int16_t readAccelerometer(){
+    int16_t buffer[1];
+
+    //read Y-axis accelerometer data from registers 0x0E and 0x0F
+    I2C_readData(I2C1, COMPASS_ADDR, 0x0E, buffer, 0x0F);
+    int16_t data = buffer[0];
 
     return data;
 }
@@ -226,7 +241,5 @@ void TIMG0_IRQHandler(){
     Timers_getActiveInterrupt(TIMG0);
     flag_100ms = 1;
 }
-
-
 
 
