@@ -65,6 +65,7 @@ const uint8_t COMPASS_ADDR = 0x60;
 const uint8_t RANGER_ADDR = 0x70;
 const uint8_t PITCH_ANGLE_REGISTER = 4;
 const uint8_t REQUEST_NEW_DISTANCE = 0x51;
+const uint8_t ACCELEROMETER_REGISTER = 0x10; //Z-axis, 16 bit signed int value
 
 
 uint16_t sample_number = 0;
@@ -158,11 +159,11 @@ int16_t readAccelerometer(){
     uint8_t buffer[2];
 
     //read Y-axis accelerometer data from registers 0x0E and 0x0F
-    I2C_readData(I2C1, COMPASS_ADDR, 0x10, buffer, 2);
-    printf("Lower byte: %d\n", buffer[1]);
-    printf("High byte: %d\n", buffer[0]);
+    I2C_readData(I2C1, COMPASS_ADDR, ACCELEROMETER_REGISTER, buffer, 2);
     int16_t data = (buffer[0] << 8) + buffer[1];
 
+    //when up moved fast accelerometer: 3944, 4099, 2928
+    //Down: [-2000, -1200]
     return data;
 }
 
