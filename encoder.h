@@ -3,7 +3,7 @@
 
 
 typedef struct {
-    uint32_t total_events;
+    int32_t total_events; // must be int32_t to track negative events
     int32_t counts_track;
     int32_t counts;
     uint8_t flag;

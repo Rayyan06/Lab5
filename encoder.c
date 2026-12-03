@@ -36,13 +36,20 @@ void initEncoderTimer() {
 }
 
 // Updates encoder position upon every ccr reset.
-void updateEncoder(Encoder* encoder, uint16_t ccr_val) {
+// Increment: Add to the total, if false, subtract
+void updateEncoder(Encoder* encoder, uint16_t ccr_val, bool increment) {
     encoder->total_events++;
+
+    // Rest of it can remain the same
+
     encoder->counts = encoder->counts_track + ccr_val;
     encoder->counts_track = -ccr_val;
 
     encoder->flag = 1;
-    encoder->counts_sum += encoder->counts;
+    
+    if (increment) encoder->counts_sum += encoder->counts;
+    else encoder->counts_sum -= encoder->counts;
+
     encoder->events_sum++;
 
     if(encoder->events_sum == 6) {
