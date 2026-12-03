@@ -10,6 +10,7 @@ Timers_CompareConfig t8c1cfg; // PWM Outputs
 // Updates motor speed to speed stored in register.
 // Note: Currently hardcodes TIMG8
 void updateMotorSpeed(Motor* motor) {
+    printf("Motor CCR value: %.2f\r\n", motor->ccr_val);
     Timers_setCCRValue(TIMG8, motor->timer_ccr, motor->ccr_val);
 }
 
@@ -17,16 +18,19 @@ void updateMotorSpeed(Motor* motor) {
 // the desired speed of the motor,the PID control variables, 
 //
 void commandMotorWithControl(Motor* motor) {
-    bool is_forward = motor->des_speed < 0;
+    bool is_forward = motor->des_speed > 0;
     setMotorDirection(motor, is_forward);
 
+    printf("Desired motor speed %.2f\r\n", motor->des_speed);
+
     if (!is_forward) {
-        motor->des_speed *= -1;
+        motor->des_speed *= -1.0;
     }
 
     bool is_below_minimum = motor->des_speed < vd_min;
 
     if (is_below_minimum) {
+        printf("Below min\r\n");
         motor->ccr_val = 0;
         // That's it, we're done here
     } else {
@@ -49,15 +53,17 @@ void commandMotorWithControl(Motor* motor) {
 
         float commanded_speed = motor->des_speed + motor->k_I * motor->error_sum;
 
+        printf("Commanded speed: %.2f\r\n", commanded_speed);
+
         motor->ccr_val = convertDutyCycleToCompareValue(commanded_speed);
-        constrainMotorSpeed(&motor->ccr_val);
+        constrainMotorSpeed(motor);
     }
 
     updateMotorSpeed(motor);
 }
 
-void constrainMotorSpeed(float* compare_value) {
-    constrain(compare_value, MIN_COMPARE_VALUE, MAX_COMPARE_VALUE);
+void constrainMotorSpeed(Motor* motor) {
+    constrain(&motor->ccr_val, MIN_COMPARE_VALUE, MAX_COMPARE_VALUE);
 }
 
 void setMotorDirection(Motor* motor, bool forward) {
@@ -69,6 +75,7 @@ void setMotorDirection(Motor* motor, bool forward) {
 }
 
 void initMotorGPIO(Motor* motor) {
+    printf("Initializing motor\r\n");
     GPIO_initDigitalOutput(GPIOB, motor->dir_pin | motor->ena_pin);
     GPIO_setPins(GPIOB, motor->ena_pin); // Enable
     GPIO_clearPins(GPIOB, motor->dir_pin); // Start forward

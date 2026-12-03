@@ -1,5 +1,6 @@
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
+#define f_BUSCLK 32000000 // 32MHz
 
 #define PI 3.14159265f  
 #define DISTANCE_FROM_WHEEL_TO_RSLK_CENTER 74.5f // mm 
@@ -21,7 +22,7 @@
 
 #define vd_min 10.0 
 #define shutoff_ki 12.0
-#define vd_max 50.0
+#define vd_max 50.0 // maximum vd for input
 #define turning_min 15.0 // degrees
 
 #define minimum_turn_radius 200.0 // mm

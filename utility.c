@@ -1,6 +1,8 @@
 #include "constants.h"
 #include "utility.h"
 
+#include "compass.h"
+
 
 void constrain(float *value, float min, float max) {
     if (*value > max) {
@@ -10,6 +12,11 @@ void constrain(float *value, float min, float max) {
     }
 }
 
+float calculateDesiredSpeedFromCompassPitchDC(int8_t compass_pitch) {
+    float v_d = 10;
+
+    return v_d;
+}
 // ================ HELPER FUNCTIONS =================== //
 float calculateDesiredSpeedDC(uint16_t adc_val) {
     // Convert ADC input to desired speed (duty cycle)

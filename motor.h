@@ -19,7 +19,7 @@ typedef struct {
     Encoder* encoder;
 } Motor;
 
-void constrainMotorSpeed(float* compare_value);
+void constrainMotorSpeed(Motor* motor);
 void updateMotorSpeed(Motor* motor);
 
 void initMotorGPIO(Motor* motor);
